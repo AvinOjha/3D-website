@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Amber & Oak Coffee Co. - A high-end specialty coffee experience. Golden-hour warmth, slow-brewed heritage, and exceptional espresso.">
+    <title>Amber & Oak Coffee Co. | Crafted in the Golden Hour</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Title/Serif) & Plus Jakarta Sans (Body/Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- FWA/Awwwards Custom Cursor Elements -->
+    <div id="custom-cursor-dot" class="cursor-dot"></div>
+    <div id="custom-cursor-ring" class="cursor-ring"></div>
+
+    <!-- Page Scroll Progress Metaphor (Filling Cup) -->
+    <div id="scroll-progress-container" class="scroll-progress-container">
+        <div class="scroll-progress-cup-wrapper">
+            <svg class="scroll-progress-cup" viewBox="0 0 100 100">
+                <path class="cup-border" d="M30 40 L70 40 L65 75 C65 75, 62 82, 50 82 C38 82, 35 75, 35 75 Z" fill="none" stroke="currentColor" stroke-width="2" />
+                <path class="cup-fill-progress" d="M31 43 L69 43 L64 74 C64 74, 61 80, 50 80 C39 80, 36 74, 36 74 Z" fill="url(#crema-gradient)" />
+                <defs>
+                    <linearGradient id="crema-gradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#2a160c" />
+                        <stop id="crema-stop" offset="0%" stop-color="#d9a05b" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <div class="scroll-progress-track">
+            <div class="scroll-progress-fill-bar"></div>
+        </div>
+    </div>
+
+    <!-- Film Grain Overlay -->
+    <div class="film-grain"></div>
+
+    <!-- WebGL Fallback (Hidden by default, shown if WebGL is unsupported) -->
+    <div id="webgl-fallback" class="fallback-screen hidden">
+        <div class="fallback-content">
+            <h1 class="serif-title">Amber & Oak</h1>
+            <p class="tagline">Coffee Co.</p>
+            <div class="fallback-divider"></div>
+            <p class="fallback-text">We craft exceptional coffee experiences. Visit us to experience the golden hour in person.</p>
+            <p class="fallback-address">142 Oakwood Avenue, Suite A, Amber Hills</p>
+            <div class="fallback-hours">
+                <span>Mon - Fri: 7am - 6pm</span>
+                <span>Sat - Sun: 8am - 8pm</span>
+            </div>
+            <a href="#visit" class="btn btn-primary">Find Us</a>
+        </div>
+    </div>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="loader-cup-container">
+                <svg class="loader-cup" viewBox="0 0 100 100">
+                    <!-- Steam Lines -->
+                    <path class="steam-line line-1" d="M35 15 C 38 10, 32 5, 35 0" fill="none" stroke="currentColor" stroke-width="2" />
+                    <path class="steam-line line-2" d="M50 15 C 53 8, 47 5, 50 0" fill="none" stroke="currentColor" stroke-width="2" />
+                    <path class="steam-line line-3" d="M65 15 C 68 10, 62 5, 65 0" fill="none" stroke="currentColor" stroke-width="2" />
+                    <!-- Cup Body -->
+                    <path class="cup-body" d="M25 35 L75 35 C75 35, 75 75, 50 75 C25 75, 25 35, 25 35 Z" fill="none" stroke="currentColor" stroke-width="3" />
+                    <path class="cup-handle" d="M75 45 C85 45, 85 60, 75 60" fill="none" stroke="currentColor" stroke-width="3" />
+                    <line class="cup-saucer" x1="15" y1="83" x2="85" y2="83" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    <!-- Coffee Fill (Animated) -->
+                    <path class="cup-fill" d="M26 38 L74 38 C74 38, 72 73, 50 73 C28 73, 26 38, 26 38 Z" fill="currentColor" />
+                </svg>
+            </div>
+            <h2 class="serif-title loader-title">Amber & Oak</h2>
+            <div class="loader-progress-bar">
+                <div class="loader-progress-fill"></div>
+            </div>
+            <p class="loader-status">Warming up the espresso machine...</p>
+        </div>
+    </div>
+
+    <!-- Fixed 3D Canvas Background -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- UI Overlay for Scroll Content -->
+    <div id="scroll-content">
+        <!-- Navigation Header -->
+        <header class="main-header">
+            <div class="logo">
+                <a href="#hero" class="serif-title">Amber & Oak</a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#story" class="nav-link">Our Story</a></li>
+                    <li><a href="#craft" class="nav-link">The Craft</a></li>
+                    <li><a href="#menu" class="nav-link">Menu</a></li>
+                    <li><a href="#visit" class="nav-link">Visit</a></li>
+                    <li><a href="#reserve" class="btn btn-nav btn-magnetic">Book a Table</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </header>
+
+        <!-- Section 1: Hero -->
+        <section id="hero" class="scroll-section active-in-view">
+            <div class="section-container hero-container">
+                <div class="hero-text-block">
+                    <span class="text-tag eyebrow-label">EST. RITUAL</span>
+                    <h1 class="serif-title hero-heading text-reveal">Crafted in the<br><span class="accent-text">Golden Hour</span></h1>
+                    <p class="hero-description text-reveal">Where rich espresso meets slow-brewed heritage. A warm sanctuary built on the simple art of slow mornings, wood-fired roasting, and honest ingredients.</p>
+                    <div class="hero-actions text-reveal">
+                        <a href="#reserve" class="btn btn-primary btn-magnetic">Reserve a Table</a>
+                        <a href="#menu" class="btn btn-secondary btn-magnetic">Explore Menu</a>
+                    </div>
+                </div>
+                <div class="scroll-cue">
+                    <span class="scroll-text">Scroll to enter the cafe</span>
+                    <div class="scroll-mouse">
+                        <div class="scroll-wheel"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Our Story -->
+        <section id="story" class="scroll-section">
+            <div class="section-container story-container">
+                <div class="content-panel left-panel">
+                    <span class="text-tag eyebrow-label">OUR AMBIENCE</span>
+                    <h2 class="serif-title section-title text-reveal">
+                        Built on Warmth and Oak
+                        <svg class="heading-line" viewBox="0 0 300 10">
+                            <path d="M 0, 5 Q 150, 9 300, 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </h2>
+                    <p class="text-reveal">We believe coffee is more than just caffeine; it is a ritual, a pause in a hectic day, and a moment of genuine connection. Our beans are sourced ethically from high-altitude shade-grown estates, and roasted in small batches to draw out notes of stonefruit, molasses, and warm oak.</p>
+                    <p class="text-reveal">Every corner of Amber & Oak is designed to reflect the quiet beauty of golden-hour sunlight filtering through autumn leaves. From our hand-carved oakwood counters to the brass detailing, we invite you to sit back, breathe in, and savor the details.</p>
+                    
+                    <!-- Stats Blocks counting up on enter -->
+                    <div class="story-stats text-reveal">
+                        <div class="stat-item">
+                            <div class="stat-val-wrapper">
+                                <span class="stat-number" data-target="100">0</span><span class="stat-symbol">%</span>
+                            </div>
+                            <span class="stat-label">Organic Beans</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-val-wrapper">
+                                <span class="stat-number" data-target="12">0</span>
+                            </div>
+                            <span class="stat-label">Years Roasting</span>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-val-wrapper">
+                                <span class="stat-number" data-target="4">0</span><span class="stat-symbol">k</span>
+                            </div>
+                            <span class="stat-label">Sanctuary Lovers</span>
+                        </div>
+                    </div>
+
+                    <div class="story-signature text-reveal">
+                        <span class="sig-name serif-title">Arthur & Evelyn Vance</span>
+                        <span class="sig-title">Founders, Amber & Oak</span>
+                    </div>
+                </div>
+                <!-- Empty right panel to allow 3D canvas object focus -->
+                <div class="content-panel right-panel empty-panel"></div>
+            </div>
+        </section>
+
+        <!-- Section 3: The Craft (NEW focus section) -->
+        <section id="craft" class="scroll-section">
+            <div class="section-container craft-container">
+                <div class="content-panel left-panel">
+                    <span class="text-tag eyebrow-label">OUR METHOD</span>
+                    <h2 class="serif-title section-title text-reveal">
+                        Brewed for the Senses
+                        <svg class="heading-line" viewBox="0 0 300 10">
+                            <path d="M 0, 5 Q 150, 9 300, 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </h2>
+                    
+                    <div class="craft-callouts">
+                        <div class="craft-callout active text-reveal" data-index="0">
+                            <h3 class="serif-title callout-heading"><span class="callout-num">01.</span> Single-Origin Selection</h3>
+                            <p class="callout-desc">Ethically sourced, high-altitude Arabica beans from small family estates, toasted carefully to preserve origin flavor profiles.</p>
+                        </div>
+                        <div class="craft-callout text-reveal" data-index="1">
+                            <h3 class="serif-title callout-heading"><span class="callout-num">02.</span> Oakwood Fire Roasting</h3>
+                            <p class="callout-desc">Roasting in micro-batches with seasoned oak logs, yielding a smooth profile with hints of stonefruit and smoke.</p>
+                        </div>
+                        <div class="craft-callout text-reveal" data-index="2">
+                            <h3 class="serif-title callout-heading"><span class="callout-num">03.</span> Brewed to Order</h3>
+                            <p class="callout-desc">Every cup is scale-weighed, fresh-ground, and extraction-timed to highlight the bean's unique, delicate aroma.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Empty right panel for 3D canvas placement -->
+                <div class="content-panel right-panel empty-panel"></div>
+            </div>
+        </section>
+
+        <!-- Section 4: Menu Highlights -->
+        <section id="menu" class="scroll-section">
+            <div class="section-container menu-container">
+                <div class="content-panel left-panel empty-panel"></div>
+                <div class="content-panel right-panel">
+                    <span class="text-tag eyebrow-label">CURATED MENUS</span>
+                    <h2 class="serif-title section-title text-reveal">
+                        The Golden Selection
+                        <svg class="heading-line" viewBox="0 0 300 10">
+                            <path d="M 0, 5 Q 150, 9 300, 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </h2>
+                    
+                    <div class="menu-grid">
+                        <div class="menu-card text-reveal" data-tilt>
+                            <div class="card-glow"></div>
+                            <div class="menu-card-header">
+                                <h3 class="serif-title card-title">Golden Crema Latte</h3>
+                                <span class="card-price">$6.50</span>
+                            </div>
+                            <p class="card-desc">Double espresso, wild forest honey, steamed oatmilk, finished with a dust of cinnamon and orange zest.</p>
+                        </div>
+                        
+                        <div class="menu-card text-reveal" data-tilt>
+                            <div class="card-glow"></div>
+                            <div class="menu-card-header">
+                                <h3 class="serif-title card-title">Oakwood Cold Brew</h3>
+                                <span class="card-price">$5.75</span>
+                            </div>
+                            <p class="card-desc">24-hour slow drip extraction infused with lightly toasted oak chips, serving notes of cocoa and vanilla.</p>
+                        </div>
+                        
+                        <div class="menu-card text-reveal" data-tilt>
+                            <div class="card-glow"></div>
+                            <div class="menu-card-header">
+                                <h3 class="serif-title card-title">Espresso Romano</h3>
+                                <span class="card-price">$4.50</span>
+                            </div>
+                            <p class="card-desc">Short, highly concentrated double pull over a twisted strip of fresh lemon peel to amplify acidity.</p>
+                        </div>
+
+                        <div class="menu-card text-reveal" data-tilt>
+                            <div class="card-glow"></div>
+                            <div class="menu-card-header">
+                                <h3 class="serif-title card-title">Amber Glaze Croissant</h3>
+                                <span class="card-price">$5.00</span>
+                            </div>
+                            <p class="card-desc">Flaky, multi-layered butter pastry brushed with a warm amber maple glaze and a light sprinkle of sea salt.</p>
+                        </div>
+                        
+                        <div class="menu-card text-reveal" data-tilt>
+                            <div class="card-glow"></div>
+                            <div class="menu-card-header">
+                                <h3 class="serif-title card-title">Cardamom Pistachio Bun</h3>
+                                <span class="card-price">$5.50</span>
+                            </div>
+                            <p class="card-desc">Swedish-style twisted bun with rich cardamom spice, toasted pistachios, and a honey-caramel glaze.</p>
+                        </div>
+
+                        <div class="menu-card text-reveal" data-tilt>
+                            <div class="card-glow"></div>
+                            <div class="menu-card-header">
+                                <h3 class="serif-title card-title">Maple Pecan Galette</h3>
+                                <span class="card-price">$5.75</span>
+                            </div>
+                            <p class="card-desc">Crisp, rustic baked dough filled with maple almond paste and topped with roasted salted pecans.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Gallery Strip -->
+        <section id="gallery" class="scroll-section">
+            <div class="section-container gallery-container">
+                <div class="gallery-header text-reveal">
+                    <span class="text-tag text-center eyebrow-label">CAPTURED MOMENTS</span>
+                    <h2 class="serif-title section-title text-center">
+                        Life at the Counter
+                        <svg class="heading-line" viewBox="0 0 300 10" style="margin: 0.5rem auto 0;">
+                            <path d="M 0, 5 Q 150, 9 300, 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </h2>
+                </div>
+                
+                <div class="gallery-wrapper">
+                    <div class="gallery-track">
+                        <div class="gallery-item text-reveal" data-speed="-1">
+                            <div class="gallery-img-placeholder placeholder-1">
+                                <span class="overlay-word">Morning Light</span>
+                            </div>
+                            <p class="gallery-caption">First rays through the tall front windows.</p>
+                        </div>
+                        <div class="gallery-item text-reveal" data-speed="1.5">
+                            <div class="gallery-img-placeholder placeholder-2">
+                                <span class="overlay-word">Slow Drip</span>
+                            </div>
+                            <p class="gallery-caption">Precision brewing on the wooden bar.</p>
+                        </div>
+                        <div class="gallery-item text-reveal" data-speed="-0.5">
+                            <div class="gallery-img-placeholder placeholder-3">
+                                <span class="overlay-word">Warm Dough</span>
+                            </div>
+                            <p class="gallery-caption">Fresh pastries arriving from the brick oven.</p>
+                        </div>
+                        <div class="gallery-item text-reveal" data-speed="1.2">
+                            <div class="gallery-img-placeholder placeholder-4">
+                                <span class="overlay-word">The Roast</span>
+                            </div>
+                            <p class="gallery-caption">Ethically sourced beans, roasted by hand.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Visit Us -->
+        <section id="visit" class="scroll-section">
+            <div class="section-container visit-container">
+                <div class="content-panel left-panel">
+                    <div class="open-now-badge text-reveal">
+                        <span class="badge-dot"></span>
+                        <span class="badge-text">Open Now &bull; Warmed for You</span>
+                    </div>
+                    <span class="text-tag eyebrow-label">FIND US</span>
+                    <h2 class="serif-title section-title text-reveal">
+                        Come Sit with Us
+                        <svg class="heading-line" viewBox="0 0 300 10">
+                            <path d="M 0, 5 Q 150, 9 300, 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </h2>
+                    
+                    <div class="visit-info-group text-reveal">
+                        <div class="info-block">
+                            <h3 class="serif-title info-label">Our Sanctuary</h3>
+                            <p class="info-text">142 Oakwood Avenue, Suite A<br>Amber Hills, NY 10024</p>
+                        </div>
+                        <div class="info-block">
+                            <h3 class="serif-title info-label">Brewing Hours</h3>
+                            <p class="info-text">
+                                Monday – Friday: 7am – 6pm<br>
+                                Saturday – Sunday: 8am – 8pm
+                            </p>
+                        </div>
+                        <div class="info-block">
+                            <h3 class="serif-title info-label">Contact</h3>
+                            <p class="info-text">hello@amberandoakcoffee.com<br>(555) 328-9465</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-panel right-panel">
+                    <div class="map-placeholder-container text-reveal">
+                        <div class="map-grid-overlay"></div>
+                        <div class="map-pin"></div>
+                        <div class="map-label serif-title">Amber & Oak</div>
+                        <span class="map-latlong">40.7829° N, 73.9654° W</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Reserve a Table -->
+        <section id="reserve" class="scroll-section">
+            <div class="section-container reserve-container">
+                <div class="content-panel left-panel empty-panel"></div>
+                <div class="content-panel right-panel">
+                    <div class="form-wrapper">
+                        <span class="text-tag eyebrow-label">SANCTUARY BOOKING</span>
+                        <h2 class="serif-title section-title text-reveal">
+                            Save a Corner
+                            <svg class="heading-line" viewBox="0 0 300 10">
+                                <path d="M 0, 5 Q 150, 9 300, 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </h2>
+                        <p class="reserve-intro text-reveal">Reserve a cozy wooden booth, a counter stool under the pendant lights, or a sun-drenched table next to the glass facade.</p>
+                        
+                        <form id="booking-form" novalidate class="text-reveal">
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="booking-name">Full Name</label>
+                                    <input type="text" id="booking-name" required placeholder="Evelyn Vance">
+                                    <span class="error-msg">Please enter your name</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="booking-email">Email Address</label>
+                                    <input type="email" id="booking-email" required placeholder="evelyn@example.com">
+                                    <span class="error-msg">Please enter a valid email</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="booking-date">Date</label>
+                                    <input type="date" id="booking-date" required>
+                                    <span class="error-msg">Please pick a date</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="booking-time">Preferred Time</label>
+                                    <select id="booking-time" required>
+                                        <option value="" disabled selected>Select time</option>
+                                        <option value="08:00">8:00 AM</option>
+                                        <option value="09:30">9:30 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="13:00">1:00 PM</option>
+                                        <option value="14:30">2:30 PM</option>
+                                        <option value="16:00">4:00 PM</option>
+                                        <option value="18:30">6:30 PM</option>
+                                    </select>
+                                    <span class="error-msg">Please select a time</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="booking-guests">Party Size</label>
+                                    <select id="booking-guests" required>
+                                        <option value="" disabled selected>Guests</option>
+                                        <option value="1">1 Person</option>
+                                        <option value="2">2 People</option>
+                                        <option value="4">4 People</option>
+                                        <option value="6">6+ People</option>
+                                    </select>
+                                    <span class="error-msg">Please select guests</span>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full btn-magnetic">Confirm Reservation</button>
+                        </form>
+
+                        <!-- Success Screen (Pulsing Glow confirmation state) -->
+                        <div id="booking-success" class="booking-success-state hidden">
+                            <div class="success-icon">
+                                <svg viewBox="0 0 52 52">
+                                    <circle class="success-circle" cx="26" cy="26" r="25" fill="none"/>
+                                    <path class="success-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                                </svg>
+                            </div>
+                            <h3 class="serif-title success-heading">Your Spot is Warmed</h3>
+                            <p class="success-text">Thank you, <span id="success-user-name"></span>. We've reserved a cozy corner for <span id="success-user-guests"></span> guest(s) on <span id="success-user-date"></span> at <span id="success-user-time"></span>.</p>
+                            <p class="success-subtext">A confirmation receipt has been sent to your email.</p>
+                            <button id="btn-reset-booking" class="btn btn-secondary btn-magnetic">Book Another Table</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Order Online CTA -->
+        <section id="order" class="scroll-section">
+            <div class="section-container order-container">
+                <div class="order-content text-reveal">
+                    <span class="text-tag text-center eyebrow-label">TO GO</span>
+                    <h2 class="serif-title section-title text-center">
+                        Bring the Golden Hour Home
+                        <svg class="heading-line" viewBox="0 0 300 10" style="margin: 0.5rem auto 0;">
+                            <path d="M 0, 5 Q 150, 9 300, 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </h2>
+                    <p class="order-description text-center">Short on time? Order online for rapid counter pickup, or explore our collection of signature whole bean blends and curated brass pour-over kits shipped straight to your kitchen.</p>
+                    <div class="order-actions">
+                        <a href="https://example.com/order" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-magnetic">Order Online</a>
+                        <a href="https://example.com/shop" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-magnetic">Explore Retail Shop</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <h3 class="serif-title footer-title">Amber & Oak</h3>
+                    <p class="footer-tagline">Crafted in the Golden Hour</p>
+                    <p class="footer-desc">A roasting studio and slow-brewing space dedicated to the preservation of tactile craftsmanship, rich coffee flavor, and warm neighborhood community.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="serif-title footer-section-label">Connect</h4>
+                    <ul>
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                        <li><a href="https://pinterest.com" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
+                        <li><a href="mailto:hello@amberandoakcoffee.com">Email Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-hours">
+                    <h4 class="serif-title footer-section-label">Hours</h4>
+                    <p>Mon – Fri: 7:00am – 6:00pm</p>
+                    <p>Sat – Sun: 8:00am – 8:00pm</p>
+                    <p class="footer-address">142 Oakwood Avenue, Amber Hills</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 Amber & Oak Coffee Co. All rights reserved.</p>
+                <p class="design-credit">Crafted with Three.js & GSAP</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- CDNs: Three.js, GSAP (with ScrollTrigger), and Lenis -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
